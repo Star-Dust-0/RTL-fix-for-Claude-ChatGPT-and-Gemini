@@ -1,4 +1,4 @@
-# RTL Fixer for ChatGPT, Claude and Gemini
+# RTL fix for Claude, ChatGPT and Gemini
 
 A small userscript that makes Arabic text read right-to-left in AI chat sites, while code and math stay left-to-right.
 
@@ -17,7 +17,7 @@ Supported sites: `chatgpt.com`, `chat.openai.com`, `claude.ai`, `gemini.google.c
 ## Install
 
 1. Install a userscript manager such as [Violentmonkey](https://violentmonkey.github.io/).
-2. Open the [raw script link](https://raw.githubusercontent.com/Star-Dust-0/rtl-fixer-userscript/main/rtl-fixer.user.js). The manager shows an install page. Press **Install**.
+2. Open the [raw script link](https://raw.githubusercontent.com/Star-Dust-0/RTL-fix-for-Claude-ChatGPT-and-Gemini/main/rtl-fixer.user.js). The manager shows an install page. Press **Install**.
 3. Refresh your ChatGPT, Claude or Gemini tab.
 
 Manual install: in Violentmonkey open the Dashboard, press **+**, paste the contents of `rtl-fixer.user.js` and save.
