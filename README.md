@@ -42,7 +42,7 @@
   </tbody>
 </table>
 
-<p dir="rtl">المواقع المدعومة: <bdi dir="ltr">ChatGPT</bdi> و<bdi dir="ltr">Claude</bdi> و<bdi dir="ltr">Gemini</bdi>.</p>
+<p dir="rtl">المواقع المدعومة: <bdi dir="ltr">ChatGPT</bdi> و<bdi dir="ltr">Claude</bdi> و<bdi dir="ltr">Gemini</bdi> و<bdi dir="ltr">AI Studio</bdi>.</p>
 
 ## التثبيت
 
@@ -51,21 +51,21 @@
 <ol dir="rtl">
   <li>ثبّت مدير سكربتات مثل <bdi dir="ltr"><a href="https://violentmonkey.github.io/">Violentmonkey</a></bdi>.</li>
   <li>افتح <a href="https://raw.githubusercontent.com/Star-Dust-0/RTL-fix-for-Claude-ChatGPT-and-Gemini/main/rtl-fixer.user.js">Script link</a>، ثم اضغط <bdi dir="ltr"><strong>Install</strong></bdi> في صفحة التثبيت.</li>
-  <li>حدّث صفحة <bdi dir="ltr">ChatGPT</bdi> أو <bdi dir="ltr">Claude</bdi> أو <bdi dir="ltr">Gemini</bdi>.</li>
+  <li>حدّث صفحة <bdi dir="ltr">ChatGPT</bdi> أو <bdi dir="ltr">Claude</bdi> أو <bdi dir="ltr">Gemini</bdi> أو <bdi dir="ltr">AI Studio</bdi>.</li>
 </ol>
 
 <p dir="rtl">للتثبيت اليدوي، افتح لوحة <bdi dir="ltr">Violentmonkey</bdi>، واضغط <bdi dir="ltr"><strong>+</strong></bdi>، ثم الصق محتوى <code dir="ltr">rtl-fixer.user.js</code> واحفظه.</p>
 
 ### إضافة Chrome
 
-- [تنزيل الإضافة بصيغة ZIP لتثبيت Unpacked](dist/rtl-fix-extension-v1.0-unpacked.zip)
-- [تنزيل حزمة <bdi dir="ltr">CRX</bdi>](dist/rtl-fix-extension-v1.0.crx)
+- [تنزيل الإضافة بصيغة ZIP لتثبيت Unpacked](dist/rtl-fix-extension-v1.1-unpacked.zip)
+- [تنزيل حزمة <bdi dir="ltr">CRX</bdi>](dist/rtl-fix-extension-v1.1.crx)
 
 <p dir="rtl">لتثبيت نسخة ZIP، فك ضغط الملف. في <bdi dir="ltr">Chrome</bdi> افتح <code dir="ltr">chrome://extensions</code>، فعّل <bdi dir="ltr"><strong>Developer mode</strong></bdi>، واضغط <bdi dir="ltr"><strong>Load unpacked</strong></bdi>، ثم اختر مجلد <code dir="ltr">extension</code> المستخرج الذي يحتوي على <code dir="ltr">manifest.json</code>. اترك المجلد في مكانه كي يتمكن <bdi dir="ltr">Chrome</bdi> من تحميل الإضافة.</p>
 
 <p dir="rtl">قد يمنع <bdi dir="ltr">Chrome</bdi> تثبيت ملفات <bdi dir="ltr">CRX</bdi> من خارج متجر <bdi dir="ltr">Chrome</bdi> الإلكتروني. إذا حدث ذلك، استخدم خطوات تثبيت ZIP أعلاه.</p>
 
-<p dir="rtl">تعمل الإضافة على المواقع الأربعة نفسها التي يدعمها السكربت. لا تشغّل السكربت والإضافة معًا.</p>
+<p dir="rtl">تعمل الإضافة على المواقع الخمسة نفسها التي يدعمها السكربت. لا تشغّل السكربت والإضافة معًا.</p>
 
 ## الترخيص
 
