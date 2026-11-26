@@ -24,6 +24,19 @@ Manual install: in Violentmonkey open the Dashboard, press **+**, paste the cont
 
 Updating from an older version of "ChatGPT RTL Fixer": version 4.0 keeps the same name, so it installs as an update. If it appears as a second script, disable the old one.
 
+## Chrome extension
+
+The same script is also packaged as a Chrome extension (Manifest V3), so you do not need a userscript manager.
+
+- Source: [`extension/`](extension/). Icon sizes are generated from one logo image.
+- Packed file: [`dist/rtl-fix-extension-4.0.crx`](dist/rtl-fix-extension-4.0.crx).
+
+Install, unpacked (works on every system): download or clone this repo, open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and pick the `extension` folder.
+
+Install, CRX: Chrome on Windows and macOS blocks `.crx` files that do not come from the Chrome Web Store. Drag the file onto `chrome://extensions` only where your system allows it. Otherwise use the unpacked install.
+
+The extension runs on the same four sites as the script. Do not enable both at once.
+
 ## Compatibility
 
 - **ChatGPT**: tested.
