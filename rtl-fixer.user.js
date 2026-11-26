@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         RTL Fix for Claude, ChatGPT and Gemini
 // @namespace    http://tampermonkey.net/
-// @version      4.0
+// @version      1.0
 // @description  Force RTL on Arabic text in ChatGPT, Claude and Gemini while keeping code and math LTR
 // @match        https://chatgpt.com/*
 // @match        https://chat.openai.com/*
