@@ -1,15 +1,6 @@
-// ==UserScript==
-// @name         ChatGPT RTL Fixer
-// @namespace    http://tampermonkey.net/
-// @version      4.0
-// @description  Force RTL on Arabic text in ChatGPT, Claude and Gemini while keeping code and math LTR
-// @match        https://chatgpt.com/*
-// @match        https://chat.openai.com/*
-// @match        https://claude.ai/*
-// @match        https://gemini.google.com/*
-// @grant        GM_addStyle
-// @run-at       document-start
-// ==/UserScript==
+// RTL fixer content script for the Chrome extension.
+// Same detection logic as rtl-fixer.user.js v4.0, wrapped so the popup
+// switch can pause and resume it live through chrome.storage.
 
 (function () {
     'use strict';
@@ -22,6 +13,8 @@
         (IS_GEMINI ? ', rich-textarea, code-block, .code-block, .math-block, .math-inline, bard-sidenav' : ', fieldset');
     const BLOCK = IS_GEMINI ? 'p, h1, h2, h3, h4, h5, h6, blockquote, td, th' : 'p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th';
     const LIST = 'ul, ol';
+    const STYLE_ID = 'rtl-fixer-style';
+    const STORAGE_KEY = 'rtlEnabled';
 
     const css = `
 .rtl-auto { direction: rtl !important; text-align: right !important; unicode-bidi: isolate !important; }
@@ -31,13 +24,23 @@ ul.rtl-list, ol.rtl-list { direction: rtl !important; padding-right: 1.5em !impo
 ul.rtl-list > li, ol.rtl-list > li { padding-right: 0.25em !important; }
 pre, pre *, code, .katex, .katex *, .MathJax, .MathJax * { direction: ltr !important; unicode-bidi: isolate !important; text-align: left !important; }
 `;
+
+    let observer = null;
+    let active = false;
+    let scheduled = false;
+
     function addStyle() {
-        if (typeof GM_addStyle === 'function') { GM_addStyle(css); return; }
+        if (document.getElementById(STYLE_ID)) return;
         const el = document.createElement('style');
+        el.id = STYLE_ID;
         el.textContent = css;
         (document.head || document.documentElement).appendChild(el);
     }
-    addStyle();
+
+    function removeStyle() {
+        const el = document.getElementById(STYLE_ID);
+        if (el) el.remove();
+    }
 
     function detectDir(el) {
         const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
@@ -74,16 +77,44 @@ pre, pre *, code, .katex, .katex *, .MathJax, .MathJax * { direction: ltr !impor
         });
     }
 
-    let scheduled = false;
+    function clearFixes() {
+        document.querySelectorAll('.rtl-auto, .ltr-auto').forEach(el => el.classList.remove('rtl-auto', 'ltr-auto'));
+        document.querySelectorAll('.rtl-list').forEach(el => el.classList.remove('rtl-list'));
+    }
+
     function schedule() {
         if (scheduled) return;
         scheduled = true;
-        requestAnimationFrame(() => { scheduled = false; applyDir(); });
+        requestAnimationFrame(() => { scheduled = false; if (active) applyDir(); });
     }
+
     function start() {
-        new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+        if (active) return;
+        active = true;
+        addStyle();
+        if (!observer) observer = new MutationObserver(schedule);
+        observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
         applyDir();
     }
-    if (document.body) start();
-    else document.addEventListener('DOMContentLoaded', start);
+
+    function stop() {
+        if (!active) return;
+        active = false;
+        if (observer) observer.disconnect();
+        removeStyle();
+        clearFixes();
+    }
+
+    function applyState(enabled) {
+        if (enabled) start(); else stop();
+    }
+
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.get({ [STORAGE_KEY]: true }, r => applyState(r[STORAGE_KEY] !== false));
+        chrome.storage.onChanged.addListener((changes, area) => {
+            if (area === 'local' && changes[STORAGE_KEY]) applyState(changes[STORAGE_KEY].newValue !== false);
+        });
+    } else {
+        applyState(true);
+    }
 })();
