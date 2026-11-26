@@ -26,10 +26,10 @@ Updating from an older version of "ChatGPT RTL Fixer": version 4.0 keeps the sam
 
 ## Chrome extension
 
-The same script is also packaged as a Chrome extension (Manifest V3), so you do not need a userscript manager.
+The same script is also packaged as a Chrome extension (Manifest V3), so you do not need a userscript manager. Clicking the toolbar icon opens a small popup with the extension name, the supported sites and an on/off switch that pauses or resumes the RTL fix instantly in open tabs.
 
 - Source: [`extension/`](extension/). Icon sizes are generated from one logo image.
-- Packed file: [`dist/rtl-fix-extension-4.0.crx`](dist/rtl-fix-extension-4.0.crx).
+- Packed file: [`dist/rtl-fix-extension-4.1.crx`](dist/rtl-fix-extension-4.1.crx).
 
 Install, unpacked (works on every system): download or clone this repo, open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and pick the `extension` folder.
 
@@ -39,10 +39,9 @@ The extension runs on the same four sites as the script. Do not enable both at o
 
 ## Compatibility
 
-- **ChatGPT**: tested.
-- **Gemini**: tested on a real page. Gemini already sets the direction of its own lists, so the script only adjusts paragraphs and headings there.
-- **Claude**: not yet tested on a real Claude page. The script uses generic page elements and skips the input box, so it should be safe, but spacing may need small fixes. Please open an issue with a screenshot if something looks wrong.
-- Tested with a browser page and a test page, not inside every userscript manager. Sites can change their layout at any time, which may need a script update.
+- ChatGPT
+- Claude
+- Gemini
 
 ## License
 
