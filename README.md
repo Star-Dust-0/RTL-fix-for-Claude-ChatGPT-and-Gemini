@@ -1,6 +1,22 @@
-# RTL fix for Claude, ChatGPT and Gemini
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="screenshots/extension-icon-dark.png">
+    <img src="screenshots/extension-icon-light.png" alt="RTL Fix extension icon" width="96" height="96">
+  </picture>
+</p>
 
-A small userscript that makes Arabic text read right-to-left in AI chat sites, while code and math stay left-to-right.
+<h1 align="center">RTL Fix for Claude, ChatGPT and Gemini</h1>
+
+<p align="center">Automatically displays Arabic text right-to-left across ChatGPT, Claude, and Gemini, while keeping English text, code, and math left-to-right. Use the compact popup to pause or resume the fix whenever you need.</p>
+
+## Extension preview
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/popup-dark.png">
+  <img src="screenshots/popup-light.png" alt="RTL Fix extension popup in light mode" width="300">
+</picture>
+
+The popup follows your system light or dark theme. Screenshots: [Light mode](screenshots/popup-light.png) · [Dark mode](screenshots/popup-dark.png).
 
 ## Features
 

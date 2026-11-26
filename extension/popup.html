@@ -3,46 +3,82 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: light dark;
+    --page: #101012;
+    --text: #f4efe6;
+    --muted: #b7ab90;
+    --body-muted: #cfc8b8;
+    --chip-bg: #1c1c20;
+    --chip-border: #2b2b30;
+    --chip-text: #e8e2d4;
+    --row-bg: #17171a;
+    --row-border: #26262b;
+    --hint: #9a937f;
+    --foot: #7d7663;
+    --track-off: #33333a;
+    --thumb-off: #8b8574;
+    --accent: #e9dcc0;
+    --accent-thumb: #101012;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --page: #faf8f4;
+      --text: #25231f;
+      --muted: #756a55;
+      --body-muted: #5e584d;
+      --chip-bg: #f0ede7;
+      --chip-border: #ded9cf;
+      --chip-text: #34312b;
+      --row-bg: #f1efe9;
+      --row-border: #dedbd3;
+      --hint: #686256;
+      --foot: #777164;
+      --track-off: #cbc7bd;
+      --thumb-off: #fff;
+      --accent: #51472f;
+      --accent-thumb: #fff;
+    }
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 300px;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    background: #101012;
-    color: #f4efe6;
+    background: var(--page);
+    color: var(--text);
     padding: 18px 18px 14px;
   }
   .head { display: flex; align-items: center; gap: 12px; }
   .head img { width: 42px; height: 42px; border-radius: 11px; }
   .name { font-size: 14px; font-weight: 600; line-height: 1.35; }
-  .tag { font-size: 10.5px; color: #b7ab90; letter-spacing: .6px; text-transform: uppercase; margin-top: 3px; }
-  .desc { font-size: 12.5px; color: #cfc8b8; line-height: 1.55; margin-top: 14px; }
-  .sites-label { font-size: 10.5px; color: #b7ab90; letter-spacing: .6px; text-transform: uppercase; margin-top: 16px; }
+  .tag { font-size: 10.5px; color: var(--muted); letter-spacing: .6px; text-transform: uppercase; margin-top: 3px; }
+  .desc { font-size: 12.5px; color: var(--body-muted); line-height: 1.55; margin-top: 14px; }
+  .sites-label { font-size: 10.5px; color: var(--muted); letter-spacing: .6px; text-transform: uppercase; margin-top: 16px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chip {
     font-size: 11.5px; padding: 4px 11px; border-radius: 999px;
-    background: #1c1c20; border: 1px solid #2b2b30; color: #e8e2d4;
+    background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--chip-text);
   }
   .toggle-row {
     margin-top: 16px; padding: 12px 14px; border-radius: 12px;
-    background: #17171a; border: 1px solid #26262b;
+    background: var(--row-bg); border: 1px solid var(--row-border);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .state-text { font-size: 13px; font-weight: 600; }
-  .state-text small { display: block; font-weight: 400; font-size: 11px; color: #9a937f; margin-top: 2px; }
+  .state-text small { display: block; font-weight: 400; font-size: 11px; color: var(--hint); margin-top: 2px; }
   .switch { position: relative; width: 42px; height: 24px; flex: none; }
   .switch input { opacity: 0; width: 0; height: 0; }
   .track {
     position: absolute; inset: 0; border-radius: 999px;
-    background: #33333a; transition: background .2s; cursor: pointer;
+    background: var(--track-off); transition: background .2s; cursor: pointer;
   }
   .track::before {
     content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
-    background: #8b8574; top: 3px; left: 3px; transition: transform .2s, background .2s;
+    background: var(--thumb-off); top: 3px; left: 3px; transition: transform .2s, background .2s;
   }
-  input:checked + .track { background: #e9dcc0; }
-  input:checked + .track::before { transform: translateX(18px); background: #101012; }
-  .foot { margin-top: 12px; font-size: 10.5px; color: #7d7663; text-align: center; }
+  input:checked + .track { background: var(--accent); }
+  input:checked + .track::before { transform: translateX(18px); background: var(--page); }
+  .foot { margin-top: 12px; font-size: 10.5px; color: var(--foot); text-align: center; }
 </style>
 </head>
 <body>
