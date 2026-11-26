@@ -7,7 +7,7 @@
     const versionTag = document.getElementById('versionTag');
 
     if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getManifest) {
-        versionTag.textContent = 'v' + chrome.runtime.getManifest().version;
+        versionTag.textContent = 'V' + chrome.runtime.getManifest().version;
     }
 
     function render(on) {
