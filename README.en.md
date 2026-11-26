@@ -9,18 +9,23 @@
   </picture>
 </p>
 
-<h1 align="center">RTL Fix for Claude, ChatGPT and Gemini</h1>
+<h1 align="center" dir="ltr">RTL Fix for Claude, ChatGPT and Gemini</h1>
 
-<p align="center">Automatically displays Arabic text right-to-left across ChatGPT, Claude, and Gemini, while keeping English text, code, and math left-to-right. Use the compact popup to pause or resume the fix whenever you need.</p>
+<p align="center">A lightweight extension that displays Arabic text in the correct direction in AI chats, while keeping code and math left-to-right.</p>
+
+<p align="center">
+  <a href="https://www.chromium.org/"><img src="https://img.shields.io/badge/Chromium-supported-4caf50?logo=chromium&logoColor=white" alt="Chromium supported"></a>
+  <a href="https://www.google.com/chrome/"><img src="https://img.shields.io/badge/Chrome-supported-4caf50?logo=googlechrome&logoColor=white" alt="Chrome supported"></a>
+  <a href="https://www.microsoft.com/edge"><img src="https://img.shields.io/badge/Edge-supported-4caf50?logo=microsoftedge&logoColor=white" alt="Edge supported"></a>
+  <a href="https://brave.com/download/"><img src="https://img.shields.io/badge/Brave-supported-4caf50?logo=brave&logoColor=white" alt="Brave supported"></a>
+</p>
 
 ## Extension preview
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="screenshots/popup-dark.png">
-  <img src="screenshots/popup-light.png" alt="RTL Fix extension popup in light mode" width="300">
-</picture>
-
-The popup follows your system light or dark theme. Screenshots: [Light mode](screenshots/popup-light.png) · [Dark mode](screenshots/popup-dark.png).
+<p align="center">
+  <img src="screenshots/popup-light.png" alt="RTL Fix extension popup in light mode" width="300">&nbsp;&nbsp;
+  <img src="screenshots/popup-dark.png" alt="RTL Fix extension popup in dark mode" width="300">
+</p>
 
 ## Features
 
@@ -64,7 +69,3 @@ The extension runs on the same four sites as the script. Do not enable both at o
 ## License
 
 MIT
-
----
-
-brought to you by [Instinct](https://instinct.com)

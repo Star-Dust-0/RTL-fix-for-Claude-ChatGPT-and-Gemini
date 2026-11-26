@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "RTL fix for Claude, ChatGPT and Gemini",
+  "name": "__MSG_extName__",
   "version": "1.0",
   "description": "Makes Arabic text read right-to-left in Claude, ChatGPT and Gemini, while code and math stay left-to-right.",
   "icons": {
@@ -34,5 +34,6 @@
       ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "default_locale": "en"
 }
