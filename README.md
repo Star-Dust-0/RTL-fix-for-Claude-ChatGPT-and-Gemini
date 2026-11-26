@@ -26,11 +26,10 @@ Manual install: in Violentmonkey open the Dashboard, press **+**, paste the cont
 
 The same script is also packaged as a Chrome extension (Manifest V3), so you do not need a userscript manager. Clicking the toolbar icon opens a small popup with the extension name, the supported sites and an on/off switch that pauses or resumes the RTL fix instantly in open tabs.
 
-- Source: [`extension/`](extension/). Icon sizes are generated from one logo image.
 - Unpacked extension (ZIP): [`dist/rtl-fix-extension-v1.0-unpacked.zip`](dist/rtl-fix-extension-v1.0-unpacked.zip).
 - Chrome package: [`dist/rtl-fix-extension-v1.0.crx`](dist/rtl-fix-extension-v1.0.crx).
 
-Install the unpacked extension (works on every system): download the [unpacked extension ZIP](dist/rtl-fix-extension-v1.0-unpacked.zip) and extract it. In Chrome, open `chrome://extensions`, turn on **Developer mode**, select **Load unpacked**, then choose the extracted `extension` folder (the folder containing `manifest.json`). Keep that folder in place so Chrome can load the extension.
+Install the unpacked extension (works on every system): download the [unpacked extension ZIP](dist/rtl-fix-extension-v1.0-unpacked.zip) and extract it. In Chrome, open `chrome://extensions`, turn on **Developer mode**, select **Load unpacked**, then choose the extracted folder containing `manifest.json`. Keep that folder in place so Chrome can load the extension.
 
 CRX download: [`rtl-fix-extension-v1.0.crx`](dist/rtl-fix-extension-v1.0.crx). Chrome may block installing a `.crx` file from outside the Chrome Web Store; if it does, use the unpacked install steps above.
 
