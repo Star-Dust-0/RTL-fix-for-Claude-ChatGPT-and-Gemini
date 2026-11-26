@@ -16,8 +16,6 @@
     const RTL_REGEX = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
     const LTR_REGEX = /[A-Za-z]/;
     const IS_GEMINI = location.hostname === 'gemini.google.com';
-    // ChatGPT and Claude: v3 behavior. Gemini: its own lists are already RTL, so only
-    // paragraphs and headings are touched, and only inside <chat-window>.
     const SKIP = 'pre, code, .katex, .MathJax, textarea, [contenteditable="true"], #prompt-textarea, form, nav, header, button' +
         (IS_GEMINI ? ', rich-textarea, code-block, .code-block, .math-block, .math-inline, bard-sidenav' : ', fieldset');
     const BLOCK = IS_GEMINI ? 'p, h1, h2, h3, h4, h5, h6, blockquote, td, th' : 'p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th';
