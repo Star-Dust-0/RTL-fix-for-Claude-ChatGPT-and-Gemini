@@ -22,8 +22,6 @@ Supported sites: `chatgpt.com`, `chat.openai.com`, `claude.ai`, `gemini.google.c
 
 Manual install: in Violentmonkey open the Dashboard, press **+**, paste the contents of `rtl-fixer.user.js` and save.
 
-Updating from an older version of "ChatGPT RTL Fixer": version 4.0 keeps the same name, so it installs as an update. If it appears as a second script, disable the old one.
-
 ## Chrome extension
 
 The same script is also packaged as a Chrome extension (Manifest V3), so you do not need a userscript manager. Clicking the toolbar icon opens a small popup with the extension name, the supported sites and an on/off switch that pauses or resumes the RTL fix instantly in open tabs.
