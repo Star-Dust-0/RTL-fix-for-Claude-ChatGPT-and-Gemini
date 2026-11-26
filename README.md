@@ -1,66 +1,64 @@
 <p align="center">
+  <strong>العربية</strong> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="screenshots/extension-icon-dark.png">
-    <img src="screenshots/extension-icon-light.png" alt="RTL Fix extension icon" width="96" height="96">
+    <img src="screenshots/extension-icon-light.png" alt="أيقونة إضافة إصلاح اتجاه النص" width="96" height="96">
   </picture>
 </p>
 
-<h1 align="center">RTL Fix for Claude, ChatGPT and Gemini</h1>
+<h1 align="center">إصلاح اتجاه النص العربي</h1>
 
-<p align="center">Automatically displays Arabic text right-to-left across ChatGPT, Claude, and Gemini, while keeping English text, code, and math left-to-right. Use the compact popup to pause or resume the fix whenever you need.</p>
+<p align="center">إضافة خفيفة تعرض النص العربي من اليمين إلى اليسار في ChatGPT وClaude وGemini، مع إبقاء النص الإنجليزي والرموز البرمجية والمعادلات من اليسار إلى اليمين. يمكنك إيقاف الإصلاح أو تشغيله فورًا من نافذة الإضافة.</p>
 
-## Extension preview
+## معاينة الإضافة
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="screenshots/popup-dark.png">
-  <img src="screenshots/popup-light.png" alt="RTL Fix extension popup in light mode" width="300">
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/popup-ar-dark.png">
+  <img src="screenshots/popup-ar-light.png" alt="نافذة إضافة إصلاح اتجاه النص في الوضع الفاتح" width="300">
 </picture>
 
-The popup follows your system light or dark theme. Screenshots: [Light mode](screenshots/popup-light.png) · [Dark mode](screenshots/popup-dark.png).
+تتبع نافذة الإضافة مظهر النظام، الفاتح أو الداكن. [صورة الوضع الفاتح](screenshots/popup-ar-light.png) · [صورة الوضع الداكن](screenshots/popup-ar-dark.png).
 
-## Features
+## المميزات
 
-| Feature | What it does |
+| الميزة | الوصف |
 | --- | --- |
-| Per-paragraph direction | Each paragraph, heading, list item, quote and table cell gets its direction from its own text. Any Arabic means RTL, English-only stays LTR. |
-| Lists | Bullets and numbers move to the right side for Arabic lists (ChatGPT and Claude). |
-| Code and math | Code blocks, inline code and math always stay LTR. |
-| Input box and sidebar | Left untouched. |
-| Streaming | Follows answers as they are written. |
+| اتجاه الفقرات | يحدد اتجاه كل فقرة وعنوان وعنصر قائمة واقتباس وخلية جدول بحسب نصها. النص العربي من اليمين إلى اليسار، والنص الإنجليزي من اليسار إلى اليمين. |
+| القوائم | ينقل التعداد النقطي والرقمي إلى جهة اليمين في القوائم العربية على ChatGPT وClaude. |
+| الشيفرة والمعادلات | تبقي كتل الشيفرة والشيفرة داخل السطر والمعادلات من اليسار إلى اليمين. |
+| مربع الكتابة والشريط الجانبي | لا تغيّر اتجاههما. |
+| النص أثناء الكتابة | تتابع الإجابات أثناء ظهورها. |
 
-Supported sites: `chatgpt.com`, `chat.openai.com`, `claude.ai`, `gemini.google.com`.
+المواقع المدعومة: ChatGPT وClaude وGemini.
 
-## Install
+## التثبيت
 
-1. Install a userscript manager such as [Violentmonkey](https://violentmonkey.github.io/).
-2. Open the [raw script link](https://raw.githubusercontent.com/Star-Dust-0/RTL-fix-for-Claude-ChatGPT-and-Gemini/main/rtl-fixer.user.js). The manager shows an install page. Press **Install**.
-3. Refresh your ChatGPT, Claude or Gemini tab.
+### باستخدام Violentmonkey
 
-Manual install: in Violentmonkey open the Dashboard, press **+**, paste the contents of `rtl-fixer.user.js` and save.
+1. ثبّت مدير سكربتات مثل [Violentmonkey](https://violentmonkey.github.io/).
+2. افتح [رابط السكربت](https://raw.githubusercontent.com/Star-Dust-0/RTL-fix-for-Claude-ChatGPT-and-Gemini/main/rtl-fixer.user.js)، ثم اضغط **Install** في صفحة التثبيت.
+3. حدّث صفحة ChatGPT أو Claude أو Gemini.
 
-## Chrome extension
+للتثبيت اليدوي، افتح لوحة Violentmonkey، واضغط **+**، ثم الصق محتوى `rtl-fixer.user.js` واحفظه.
 
-The same script is also packaged as a Chrome extension (Manifest V3), so you do not need a userscript manager. Clicking the toolbar icon opens a small popup with the extension name, the supported sites and an on/off switch that pauses or resumes the RTL fix instantly in open tabs.
+### إضافة Chrome
 
-- Unpacked extension (ZIP): [`dist/rtl-fix-extension-v1.0-unpacked.zip`](dist/rtl-fix-extension-v1.0-unpacked.zip).
-- Chrome package: [`dist/rtl-fix-extension-v1.0.crx`](dist/rtl-fix-extension-v1.0.crx).
+- [تنزيل الإضافة بصيغة ZIP للتثبيت غير المعبأ](dist/rtl-fix-extension-v1.0-unpacked.zip)
+- [تنزيل حزمة CRX](dist/rtl-fix-extension-v1.0.crx)
 
-Install the unpacked extension (works on every system): download the [unpacked extension ZIP](dist/rtl-fix-extension-v1.0-unpacked.zip) and extract it. In Chrome, open `chrome://extensions`, turn on **Developer mode**, select **Load unpacked**, then choose the extracted folder containing `manifest.json`. Keep that folder in place so Chrome can load the extension.
+لتثبيت نسخة ZIP، فك ضغط الملف. في Chrome افتح `chrome://extensions`، فعّل **Developer mode**، واضغط **Load unpacked**، ثم اختر مجلد `extension` المستخرج الذي يحتوي على `manifest.json`. اترك المجلد في مكانه كي يتمكن Chrome من تحميل الإضافة.
 
-CRX download: [`rtl-fix-extension-v1.0.crx`](dist/rtl-fix-extension-v1.0.crx). Chrome may block installing a `.crx` file from outside the Chrome Web Store; if it does, use the unpacked install steps above.
+قد يمنع Chrome تثبيت ملفات CRX من خارج متجر Chrome الإلكتروني. إذا حدث ذلك، استخدم خطوات تثبيت ZIP أعلاه.
 
-The extension runs on the same four sites as the script. Do not enable both at once.
+تعمل الإضافة على المواقع الأربعة نفسها التي يدعمها السكربت. لا تشغّل السكربت والإضافة معًا.
 
-## Compatibility
-
-- ChatGPT
-- Claude
-- Gemini
-
-## License
+## الترخيص
 
 MIT
 
 ---
 
-brought to you by [Instinct](https://instinct.com)
+بإهداء من [Instinct](https://instinct.com)

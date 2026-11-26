@@ -41,6 +41,12 @@
     }
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  body[dir="rtl"] { direction: rtl; text-align: right; }
+  body[dir="rtl"] .head { flex-direction: row-reverse; }
+  body[dir="rtl"] .toggle-row { flex-direction: row-reverse; }
+  body[dir="rtl"] .state-text { text-align: right; }
+  body[dir="rtl"] .switch { direction: ltr; }
+  body[dir="rtl"] .foot { text-align: center; }
   body {
     width: 300px;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -85,12 +91,12 @@
   <div class="head">
     <img src="icons/icon48.png" alt="RTL fix icon">
     <div>
-      <div class="name">RTL fix for Claude, ChatGPT and Gemini</div>
+      <div class="name" data-i18n="name">RTL fix for Claude, ChatGPT and Gemini</div>
       <div class="tag" id="versionTag">V1.0</div>
     </div>
   </div>
-  <p class="desc">Makes Arabic text read right-to-left in AI chats, while code and math stay left-to-right.</p>
-  <div class="sites-label">Supported sites</div>
+  <p class="desc" data-i18n="description">Makes Arabic text read right-to-left in AI chats, while code and math stay left-to-right.</p>
+  <div class="sites-label" data-i18n="supportedSites">Supported sites</div>
   <div class="chips">
     <span class="chip">ChatGPT</span>
     <span class="chip">Claude</span>
@@ -98,15 +104,15 @@
   </div>
   <div class="toggle-row">
     <div class="state-text">
-      <span id="stateLabel">On</span>
-      <small id="stateHint">Arabic text shows right-to-left</small>
+      <span id="stateLabel" data-i18n="on">On</span>
+      <small id="stateHint" data-i18n="enabledHint">Arabic text shows right-to-left</small>
     </div>
-    <label class="switch">
+    <label class="switch" aria-label="Toggle RTL fixing">
       <input type="checkbox" id="toggle" checked>
       <span class="track"></span>
     </label>
   </div>
-  <div class="foot">The switch applies instantly to open tabs.</div>
+  <div class="foot" data-i18n="foot">The switch applies instantly to open tabs.</div>
   <script src="popup.js"></script>
 </body>
 </html>
