@@ -1,72 +1,77 @@
-<p align="center">
-  <strong>العربية</strong> · <a href="README.en.md">English</a>
-</p>
+<div align="center">
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="screenshots/extension-icon-dark.png">
-    <img src="screenshots/extension-icon-light.png" alt="RTL Fix extension icon" width="96" height="96">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/extension-icon-dark.png">
+  <img src="screenshots/extension-icon-light.png" alt="RTL Fix icon" width="96" height="96">
+</picture>
 
-<h1 align="center" dir="ltr">RTL Fix for Claude, ChatGPT and Gemini</h1>
+# RTL Fix for Claude, ChatGPT and Gemini
 
-<p align="center" dir="rtl">إضافة خفيفة تضبط اتجاه النص العربي في المحادثات، مع إبقاء الشيفرة والمعادلات من اليسار إلى اليمين.</p>
+**Right-to-left Arabic text in the chat, with code and equations left alone.**
 
-<p align="center">
-  <a href="https://www.chromium.org/"><img src="https://img.shields.io/badge/Chromium-supported-4caf50?logo=chromium&logoColor=white" alt="Chromium supported"></a>
-  <a href="https://www.google.com/chrome/"><img src="https://img.shields.io/badge/Chrome-supported-4caf50?logo=googlechrome&logoColor=white" alt="Chrome supported"></a>
-  <a href="https://www.microsoft.com/edge"><img src="https://img.shields.io/badge/Edge-supported-4caf50?logo=microsoftedge&logoColor=white" alt="Edge supported"></a>
-  <a href="https://brave.com/download/"><img src="https://img.shields.io/badge/Brave-supported-4caf50?logo=brave&logoColor=white" alt="Brave supported"></a>
-</p>
+![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Chromium-blue)
+![Version](https://img.shields.io/badge/version-1.1-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## معاينة الإضافة
+[Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [العربية](README.ar.md)
 
-<p align="center">
-  <img src="screenshots/popup-ar-light.png" alt="نافذة الإضافة باللغة العربية في الوضع الفاتح" width="300">&nbsp;&nbsp;
-  <img src="screenshots/popup-ar-dark.png" alt="نافذة الإضافة باللغة العربية في الوضع الداكن" width="300">
-</p>
+</div>
 
-## المميزات
+A light extension and userscript that fix the text direction of Arabic answers in Claude, ChatGPT, Gemini and Google AI Studio. Arabic reads right to left, while code blocks, equations and English stay left to right, so nothing in a mixed answer ends up mirrored or out of order.
 
-<table dir="rtl" align="right">
-  <thead>
-    <tr><th align="right">الميزة</th><th align="right">الوصف</th></tr>
-  </thead>
-  <tbody>
-    <tr><td align="right">اتجاه الفقرات</td><td align="right">يحدد اتجاه كل فقرة وعنوان وعنصر قائمة واقتباس وخلية جدول بحسب نصها. النص العربي من اليمين إلى اليسار، والنص الإنجليزي من اليسار إلى اليمين.</td></tr>
-    <tr><td align="right">القوائم</td><td align="right">ينقل التعداد النقطي والرقمي إلى جهة اليمين في القوائم العربية على <bdi dir="ltr">ChatGPT</bdi> و<bdi dir="ltr">Claude</bdi>.</td></tr>
-    <tr><td align="right">الشيفرة والمعادلات</td><td align="right">تبقي كتل الشيفرة والشيفرة داخل السطر والمعادلات من اليسار إلى اليمين.</td></tr>
-    <tr><td align="right">مربع الكتابة والشريط الجانبي</td><td align="right">لا تغيّر اتجاههما.</td></tr>
-    <tr><td align="right">النص أثناء الكتابة</td><td align="right">تتابع الإجابات أثناء ظهورها.</td></tr>
-  </tbody>
-</table>
+## Features
 
-<p dir="rtl">المواقع المدعومة: <bdi dir="ltr">ChatGPT</bdi> و<bdi dir="ltr">Claude</bdi> و<bdi dir="ltr">Gemini</bdi> و<bdi dir="ltr">AI Studio</bdi>.</p>
+| Feature | What it does |
+| --- | --- |
+| **Per-paragraph direction** | Each paragraph is judged on its own, so an Arabic answer with English terms inside still reads correctly. |
+| **Code stays left to right** | Code blocks, inline code and equations are left untouched. |
+| **Live pages** | Works on answers that arrive while you watch, and after you switch conversations. |
+| **Light and dark** | The popup follows the chat's own theme. |
+| **Two ways to run it** | Install the extension, or use the single userscript file in any userscript manager. |
+| **Arabic and English UI** | The popup speaks both. |
 
-## التثبيت
+## Screenshots
 
-### باستخدام Violentmonkey
+<div align="center">
 
-<ol dir="rtl">
-  <li>ثبّت مدير سكربتات مثل <bdi dir="ltr"><a href="https://violentmonkey.github.io/">Violentmonkey</a></bdi>.</li>
-  <li>افتح <a href="https://raw.githubusercontent.com/Star-Dust-0/RTL-fix-for-Claude-ChatGPT-and-Gemini/main/rtl-fixer.user.js">Script link</a>، ثم اضغط <bdi dir="ltr"><strong>Install</strong></bdi> في صفحة التثبيت.</li>
-  <li>حدّث صفحة <bdi dir="ltr">ChatGPT</bdi> أو <bdi dir="ltr">Claude</bdi> أو <bdi dir="ltr">Gemini</bdi> أو <bdi dir="ltr">AI Studio</bdi>.</li>
-</ol>
+| Popup, light | Popup, dark |
+| --- | --- |
+| <img src="screenshots/popup-ar-light.png" width="300"> | <img src="screenshots/popup-ar-dark.png" width="300"> |
 
-<p dir="rtl">للتثبيت اليدوي، افتح لوحة <bdi dir="ltr">Violentmonkey</bdi>، واضغط <bdi dir="ltr"><strong>+</strong></bdi>، ثم الصق محتوى <code dir="ltr">rtl-fixer.user.js</code> واحفظه.</p>
+</div>
 
-### إضافة Chrome
+## Install
 
-- [تنزيل الإضافة بصيغة ZIP لتثبيت Unpacked](dist/rtl-fix-extension-v1.1-unpacked.zip)
-- [تنزيل حزمة <bdi dir="ltr">CRX</bdi>](dist/rtl-fix-extension-v1.1.crx)
+**As an extension:** open `chrome://extensions`, turn on Developer mode, choose **Load unpacked**, and pick the `extension` folder.
 
-<p dir="rtl">لتثبيت نسخة ZIP، فك ضغط الملف. في <bdi dir="ltr">Chrome</bdi> افتح <code dir="ltr">chrome://extensions</code>، فعّل <bdi dir="ltr"><strong>Developer mode</strong></bdi>، واضغط <bdi dir="ltr"><strong>Load unpacked</strong></bdi>، ثم اختر مجلد <code dir="ltr">extension</code> المستخرج الذي يحتوي على <code dir="ltr">manifest.json</code>. اترك المجلد في مكانه كي يتمكن <bdi dir="ltr">Chrome</bdi> من تحميل الإضافة.</p>
+**As a userscript:** install `rtl-fixer.user.js` in any userscript manager.
 
-<p dir="rtl">قد يمنع <bdi dir="ltr">Chrome</bdi> تثبيت ملفات <bdi dir="ltr">CRX</bdi> من خارج متجر <bdi dir="ltr">Chrome</bdi> الإلكتروني. إذا حدث ذلك، استخدم خطوات تثبيت ZIP أعلاه.</p>
+## Requirements
 
-<p dir="rtl">تعمل الإضافة على المواقع الخمسة نفسها التي يدعمها السكربت. لا تشغّل السكربت والإضافة معًا.</p>
+- Chrome, Edge, Brave or another Chromium browser.
+- Nothing else: no account, no network calls.
 
-## الترخيص
+## Project structure
 
-<p dir="ltr">MIT</p>
+```
+RTL-fix-for-Claude-ChatGPT-and-Gemini/
+├── extension/                the unpacked extension (manifest, popup, content script)
+├── dist/                     the packaged build
+├── rtl-fixer.user.js         the userscript version
+├── screenshots/              the screenshots above and the icon
+└── LICENSE
+```
+
+## Branches and releases
+
+`main` is the only branch, and every change lands on it. The extension is loaded from the `extension` folder and the userscript is installed from its own file; there is no packaged store release.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+<div align="center">
+
+**brought to you by [Instinct](https://instinct.com)**
+
+</div>
